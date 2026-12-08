@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".gitignore" />
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="AutoService.API/AutoService.API.csproj" />
+  <Project Path="AutoService.AppHost/AutoService.AppHost.csproj" />
+  <Project Path="AutoService.Data/AutoService.Data.csproj" />
+  <Project Path="AutoService.DataGenerator/AutoService.DataGenerator.csproj" />
+  <Project Path="AutoService.Tests/AutoService.Tests.csproj" />
+</Solution>
