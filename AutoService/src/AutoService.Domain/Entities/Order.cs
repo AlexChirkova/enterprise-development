@@ -1,34 +1,51 @@
+using AutoService.Domain.Interfaces;
+
 namespace AutoService.Domain.Entities;
 
 /// <summary>
 /// Заказ на обслуживание автомобиля
 /// </summary>
-public class Order
+public class Order : IEntity
 {
     /// <summary>
     /// Идентификатор заказа
     /// </summary>
-    public required int Id { get; set; }
+    public int Id { get; set; }
+
+    /// <summary>
+    /// Идентификатор обслуживаемого автомобиля
+    /// </summary>
+    public int CarId { get; set; }
 
     /// <summary>
     /// Обслуживаемый автомобиль
     /// </summary>
-    public required Car Car { get; set; }
+    public Car Car { get; set; } = null!;
+
+    /// <summary>
+    /// Идентификатор клиента, сдавшего автомобиль
+    /// </summary>
+    public int ClientId { get; set; }
 
     /// <summary>
     /// Клиент, сдавший автомобиль
     /// </summary>
-    public required Client Client { get; set; }
+    public Client Client { get; set; } = null!;
+
+    /// <summary>
+    /// Идентификатор механика, выполняющего заказ
+    /// </summary>
+    public int MechanicId { get; set; }
 
     /// <summary>
     /// Механик, выполняющий заказ
     /// </summary>
-    public required Mechanic Mechanic { get; set; }
+    public Mechanic Mechanic { get; set; } = null!;
 
     /// <summary>
     /// Виды работ в заказе
     /// </summary>
-    public required List<WorkType> WorkTypes { get; set; }
+    public List<WorkType> WorkTypes { get; set; } = [];
 
     /// <summary>
     /// Дата и время приёма автомобиля в UTC

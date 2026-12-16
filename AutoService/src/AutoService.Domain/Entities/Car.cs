@@ -1,14 +1,16 @@
+using AutoService.Domain.Interfaces;
+
 namespace AutoService.Domain.Entities;
 
 /// <summary>
 /// Автомобиль клиента
 /// </summary>
-public class Car
+public class Car : IEntity
 {
     /// <summary>
     /// Идентификатор автомобиля
     /// </summary>
-    public required int Id { get; set; }
+    public int Id { get; set; }
 
     /// <summary>
     /// Государственный номер
@@ -31,7 +33,12 @@ public class Car
     public required int Year { get; set; }
 
     /// <summary>
+    /// Идентификатор владельца автомобиля
+    /// </summary>
+    public int OwnerId { get; set; }
+
+    /// <summary>
     /// Владелец автомобиля
     /// </summary>
-    public required Client Owner { get; set; }
+    public Client Owner { get; set; } = null!;
 }

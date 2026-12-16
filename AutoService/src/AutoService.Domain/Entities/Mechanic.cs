@@ -1,16 +1,17 @@
 using AutoService.Domain.Enums;
+using AutoService.Domain.Interfaces;
 
 namespace AutoService.Domain.Entities;
 
 /// <summary>
 /// Механик автосервиса
 /// </summary>
-public class Mechanic
+public class Mechanic : IEntity
 {
     /// <summary>
     /// Идентификатор механика
     /// </summary>
-    public required int Id { get; set; }
+    public int Id { get; set; }
 
     /// <summary>
     /// Номер паспорта

@@ -175,6 +175,7 @@ public class AutoServiceData
             Brand = brand,
             Model = model,
             Year = year,
+            OwnerId = ownerId,
             Owner = Clients.Single(client => client.Id == ownerId)
         };
     }
@@ -190,8 +191,11 @@ public class AutoServiceData
         return new()
         {
             Id = id,
+            CarId = carId,
             Car = orderCar,
+            ClientId = orderCar.OwnerId,
             Client = orderCar.Owner,
+            MechanicId = mechanicId,
             Mechanic = Mechanics.Single(mechanic => mechanic.Id == mechanicId),
             WorkTypes = [.. WorkTypes.Where(workType => workTypeIds.Contains(workType.Id))],
             ReceivedAt = receivedAt,

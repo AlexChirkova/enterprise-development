@@ -1,14 +1,16 @@
+using AutoService.Domain.Interfaces;
+
 namespace AutoService.Domain.Entities;
 
 /// <summary>
 /// Клиент автосервиса
 /// </summary>
-public class Client
+public class Client : IEntity
 {
     /// <summary>
     /// Идентификатор клиента
     /// </summary>
-    public required int Id { get; set; }
+    public int Id { get; set; }
 
     /// <summary>
     /// ФИО клиента

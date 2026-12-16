@@ -1,16 +1,17 @@
 using AutoService.Domain.Enums;
+using AutoService.Domain.Interfaces;
 
 namespace AutoService.Domain.Entities;
 
 /// <summary>
 /// Вид работ, который выполняет автосервис
 /// </summary>
-public class WorkType
+public class WorkType : IEntity
 {
     /// <summary>
     /// Идентификатор вида работ
     /// </summary>
-    public required int Id { get; set; }
+    public int Id { get; set; }
 
     /// <summary>
     /// Название работы
