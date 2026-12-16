@@ -2,13 +2,23 @@ using System.Text.Json.Serialization;
 using AutoService.Api.Json;
 using AutoService.Application;
 using AutoService.Contracts.Enums;
-using AutoService.Infrastructure.InMemory;
+using AutoService.Infrastructure.MsSqlServer;
+using AutoService.ServiceDefaults;
 using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.AddServiceDefaults();
+
+// Строку подключения "autoservice" передаёт AppHost
+builder.AddMsSqlServerInfrastructure("autoservice");
+
 builder.Services
-    .AddControllers()
+    .AddControllers(options =>
+    {
+        // Обязательность полей задают атрибуты DTO, отдельная ошибка про пустой параметр метода не нужна
+        options.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true;
+    })
     .AddJsonOptions(options =>
     {
         options.JsonSerializerOptions.Converters.Add(new StrictEnumConverter<SpecializationDto>());
@@ -20,18 +30,21 @@ builder.Services
 // По этим настройкам строится схема OpenAPI: специализации в ней описаны названиями, как в ответах API
 builder.Services.ConfigureHttpJsonOptions(options =>
     options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+
 builder.Services.AddProblemDetails();
 builder.Services.AddOpenApi();
 
 builder.Services.AddApplicationServices();
-builder.Services.AddInMemoryRepositories();
 
 var app = builder.Build();
 
 app.UseExceptionHandler();
+app.MapDefaultEndpoints();
 
 if (app.Environment.IsDevelopment())
 {
+    await app.Services.ApplyMigrationsAsync();
+
     app.MapOpenApi();
     app.MapScalarApiReference(options => options.WithTitle("Автосервис API"));
 }
@@ -39,4 +52,4 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.MapControllers();
 
-app.Run();
+await app.RunAsync();

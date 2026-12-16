@@ -65,6 +65,7 @@ public abstract class CrudControllerBase<TDto, TEditDto>(ICrudService<TDto, TEdi
     /// <response code="415">Тело запроса не в формате JSON</response>
     /// <response code="500">Внутренняя ошибка сервера</response>
     [HttpPost]
+    [EndpointSummary("Создаёт запись")]
     [ProducesResponseType(StatusCodes.Status201Created)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status415UnsupportedMediaType)]
@@ -93,6 +94,7 @@ public abstract class CrudControllerBase<TDto, TEditDto>(ICrudService<TDto, TEdi
     /// <response code="409">Изменение противоречит сохранённым данным</response>
     /// <response code="500">Внутренняя ошибка сервера</response>
     [HttpPut("{id:int}")]
+    [EndpointSummary("Изменяет запись")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status415UnsupportedMediaType)]

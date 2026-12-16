@@ -1,0 +1,24 @@
+<Project Sdk="Aspire.AppHost.Sdk/13.6.5">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UserSecretsId>5f3c2a61-7d4e-4b8a-9c61-2e0a6b8d4f17</UserSecretsId>
+    <!-- ASPIRE010 предлагает перейти на бандл Aspire CLI. Используются пакеты dashboard и DCP из NuGet,
+         чтобы сборка не зависела от установленного на машине CLI -->
+    <NoWarn>$(NoWarn);ASPIRE010</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.SqlServer" Version="13.6.5" />
+    <!-- Aspire 13.6.5 подтягивает Microsoft.Bcl.Cryptography 10.0.14 с уязвимостью, исправленной в 10.0.16 -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AutoService.Api\AutoService.Api.csproj" />
+  </ItemGroup>
+
+</Project>
