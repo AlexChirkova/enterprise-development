@@ -20,7 +20,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\src\AutoService.Application\AutoService.Application.csproj" />
     <ProjectReference Include="..\..\src\AutoService.Domain\AutoService.Domain.csproj" />
+    <ProjectReference Include="..\..\src\AutoService.Infrastructure.InMemory\AutoService.Infrastructure.InMemory.csproj" />
   </ItemGroup>
 
   <ItemGroup>
